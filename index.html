@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-cn="CyberDex 圣诞客厅">CyberDex Christmas Living Room</title>
+<meta name="description" content="Walk around a Christmas living room and pick up 54 things with the CyberDex robot hand, or drive a humanoid robot in a Santa hat. Plays right in your browser.">
+<meta name="theme-color" content="#0a100d">
+<link rel="canonical" href="https://zhikangsu.github.io/cyberdex-christmas/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zhikangsu.github.io/cyberdex-christmas/">
+<meta property="og:title" content="CyberDex Christmas Living Room">
+<meta property="og:description" content="Walk around a Christmas living room and pick up 54 things with the CyberDex robot hand, or drive a humanoid robot in a Santa hat. Plays right in your browser.">
+<meta property="og:image" content="https://zhikangsu.github.io/cyberdex-christmas/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A humanoid robot in a Santa hat holds a stack of gifts next to a Christmas tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CyberDex Christmas Living Room">
+<meta name="twitter:description" content="Walk around a Christmas living room and pick up 54 things with the CyberDex robot hand, or drive a humanoid robot in a Santa hat. Plays right in your browser.">
+<meta name="twitter:image" content="https://zhikangsu.github.io/cyberdex-christmas/assets/card.jpg">
+<meta name="twitter:image:alt" content="A humanoid robot in a Santa hat holds a stack of gifts next to a Christmas tree">
+<link rel="icon" href="assets/icon.png" type="image/png" sizes="180x180">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/cyber.css?caf5e352">
+<link rel="stylesheet" href="assets/salon.css?fa0ba2dd">
+<link rel="stylesheet" href="assets/touch.css?231f33df">
+<link rel="stylesheet" href="assets/public.css?78922b00">
+<noscript><style>.veil img { opacity: 1; } #loading, .veil .bar, .language { display: none; }</style></noscript>
+</head>
+<body data-at="room">
+<div id="veil" class="veil" role="status">
+  <picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/start-tall.webp"><img id="start" src="assets/start-wide.webp" alt="" fetchpriority="high"></picture>
+  <p id="loading" data-cn="正在布置客厅">Decorating the living room</p>
+  <p id="much" aria-hidden="true"></p>
+  <div class="bar"><i id="bar"></i></div>
+  <button id="again" class="back main" data-cn="再试一次">Try again</button>
+  <noscript><p>The living room needs JavaScript. Please turn it on and reload the page.</p></noscript>
+</div>
+<canvas id="view" aria-label="圣诞客厅" tabindex="-1"></canvas>
+
+<header class="top">
+  <div class="brand">
+    <img class="co-logo" src="assets/cyberorigin-logo.svg" alt="CyberOrigin">
+    <span class="brand-sep"></span>
+    <h1 data-cn="圣诞客厅">Christmas Living Room</h1>
+  </div>
+  <div class="tools">
+    <button id="reset" class="quiet" hidden>复位视角</button>
+    <button id="browse" class="quiet" aria-haspopup="dialog">全部物体</button>
+    <button id="help" class="quiet" aria-expanded="false" aria-controls="guide">操作说明</button>
+    <button class="quiet language" lang="zh" data-cn="EN">中文</button>
+  </div>
+</header>
+
+<dl id="guide" class="guide" hidden>
+  <h2>在客厅里</h2>
+  <div><dt>拖动</dt><dd>看四周</dd></div>
+  <div class="by-mouse"><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>走动，方向键也行，按住 Shift 走快些</dd></div>
+  <div class="by-mouse"><dt>滚轮</dt><dd>朝指针的方向走近、退后</dd></div>
+  <div class="by-touch"><dt>推摇杆</dt><dd>走动，拉到圈外很远就走快些</dd></div>
+  <div class="by-touch"><dt>两指张合</dt><dd>往前走近、往后退</dd></div>
+  <div><dt><span class="by-mouse">点一件东西</span><span class="by-touch">轻点一件东西</span></dt><dd>走到它跟前，伸出手</dd></div>
+  <h2>在物体跟前</h2>
+  <div class="by-mouse"><dt>移动鼠标</dt><dd>带着手走</dd></div>
+  <div class="by-mouse"><dt>按住</dt><dd>合拢手指提起来，松开就落下去</dd></div>
+  <div class="by-mouse"><dt>拿着走</dt><dd>按住的同时用 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 搬到别处</dd></div>
+  <div class="by-mouse"><dt>空白处拖动</dt><dd>转视角，右键拖动也行</dd></div>
+  <div class="by-mouse"><dt>滚轮</dt><dd>拉近、推远</dd></div>
+  <div class="by-mouse"><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>拿、捏、摸</dd></div>
+  <div class="by-mouse"><dt><kbd>空格</kbd></dt><dd>不用一直按着，再按一次松开</dd></div>
+  <div class="by-mouse"><dt><kbd>Esc</kbd></dt><dd>回到客厅</dd></div>
+  <div class="by-touch"><dt>按在它上面</dt><dd>停住不动，手指合拢提起来；抬起就落下去</dd></div>
+  <div class="by-touch"><dt>在它上面滑</dt><dd>带着手走</dd></div>
+  <div class="by-touch"><dt>拿着走</dt><dd>按着的同时，另一只手推摇杆，搬到别处</dd></div>
+  <div class="by-touch"><dt>空白处拖动</dt><dd>转视角</dd></div>
+  <div class="by-touch"><dt>两指张合</dt><dd>拉近、推远</dd></div>
+  <div class="by-touch"><dt>没拿东西时推摇杆</dt><dd>走开，回到客厅</dd></div>
+  <h2>操作机器人</h2>
+  <div class="by-mouse"><dt><kbd>R</kbd></dt><dd>开始操作，摔倒了就扶它起来</dd></div>
+  <div class="by-mouse"><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>前进、后退、转身，<kbd>Q</kbd> <kbd>E</kbd> 横着走</dd></div>
+  <div class="by-mouse"><dt>按住 Shift</dt><dd>不避让，直接撞过去</dd></div>
+  <div class="by-touch"><dt>推摇杆</dt><dd>前进、后退、转身</dd></div>
+  <div><dt><span class="by-mouse">点一件东西</span><span class="by-touch">轻点一件东西</span></dt><dd>走过去，用左手拿起来</dd></div>
+  <div><dt><span class="by-mouse">点地面</span><span class="by-touch">轻点地面</span></dt><dd>走到那里；手里有东西就放在那里</dd></div>
+  <div><dt><span class="by-mouse">点它自己</span><span class="by-touch">轻点它自己</span></dt><dd>推它一把，按久一点更用力</dd></div>
+  <div class="by-mouse"><dt><kbd>空格</kbd></dt><dd>松手</dd></div>
+  <div class="by-mouse"><dt><kbd>V</kbd></dt><dd>从它眼里看</dd></div>
+  <p class="rights">CyberDex 手归 CyberOrigin 所有；客厅里的模型只供在这里玩，请勿提取使用。<a href="licences.txt" target="_blank" rel="noopener">开源许可</a> <button class="quiet language" lang="zh" data-cn="EN">中文</button></p>
+</dl>
+
+<dialog id="all" class="all" aria-labelledby="count">
+  <div class="all-top"><h2 id="count"></h2><button id="shut" class="quiet">关闭</button></div>
+  <div id="shelf" class="shelf"></div>
+</dialog>
+
+<p id="tag" class="tag" aria-hidden="true"></p>
+<p id="coming" class="coming" role="status"></p>
+<p id="hint" class="hint" aria-live="polite"><span class="by-mouse">拖动看四周，<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 走动，点一件东西走近它</span><span class="by-touch">推摇杆走动，拖动看四周，轻点一件东西走近它</span></p>
+
+<div id="stick" class="stick by-touch" role="img" aria-label="摇杆"><svg viewBox="0 0 110 110" aria-hidden="true"><path d="m50 14 5-5 5 5M50 96l5 5 5-5M14 50l-5 5 5 5M96 50l5 5-5 5"/></svg><i></i></div>
+
+<svg class="marks" aria-hidden="true"><path id="goal"/><path id="aim"/></svg>
+<button id="board" class="back board" hidden>操作机器人<kbd>R</kbd></button>
+
+<section class="helm" aria-label="机器人">
+  <div class="say"><h2>Apollo 与 CyberDex</h2><p id="doing" class="tip" aria-live="polite"></p><p id="drive" class="how"></p></div>
+  <div class="row">
+    <button id="leave" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 5.5 4 12l6.500 6.500M4.500 12H20"/></svg>回到客厅</button>
+    <button id="eyes" class="back" aria-pressed="false">从它眼里看<kbd>V</kbd></button>
+    <button id="letgo" class="back" hidden>松手<kbd>空格</kbd></button>
+    <button id="raise" class="back main" hidden>扶起来<kbd>R</kbd></button>
+  </div>
+</section>
+
+<section class="deck" aria-label="动作">
+  <div class="say"><h2 id="name"></h2><p id="tip" class="tip" aria-live="polite"></p><p id="how" class="how"></p></div>
+  <div class="row">
+    <button id="back" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 5.5 4 12l6.500 6.500M4.500 12H20"/></svg>回到客厅</button>
+    <div class="modes" id="modes">
+      <button data-mode="hold" aria-pressed="true"><b>拿</b><kbd>1</kbd></button>
+      <button data-mode="pinch" aria-pressed="false"><b>捏</b><kbd>2</kbd></button>
+      <button data-mode="touch" aria-pressed="false"><b>摸</b><kbd>3</kbd></button>
+    </div>
+    <button id="home" class="back" hidden>放回原处</button>
+  </div>
+</section>
+
+<aside class="sense">
+  <div class="sense-text">
+    <p id="touching">没有接触</p>
+    <p class="note">交互演示，非真机抓力数据</p>
+  </div>
+  <svg id="glyph" viewBox="0 0 64 68" role="img" aria-label="正在接触物体的部位"></svg>
+</aside>
+
+<aside class="poise">
+  <p class="note">实时物理仿真，拿东西靠有上限的固定</p>
+  <svg viewBox="0 0 72 68" role="img" aria-label="两只脚各承受多少重量，重心在哪里">
+    <rect id="foot-l" x="-5.500" y="-13" width="11" height="26" rx="4.500"/><rect id="foot-r" x="-5.500" y="-13" width="11" height="26" rx="4.500"/><circle id="weight" r="3.200" cx="36" cy="34"/>
+  </svg>
+</aside>
+
+<script>(()=>{function le(e,n,m){let a=new Int32Array([1634760805,857760878,2036477234,1797285236,...n,0,m[0]|0,m[1]|0,m[2]|0]),g=a[0],k=a[1],S=a[2],o=a[3],C=a[4],I=a[5],L=a[6],K=a[7],M=a[8],q=a[9],z=a[10],D=a[11],F=a[13],G=a[14],W=a[15],U=0,t=0,ce=e.length-15;for(;t<e.length;t+=16,U++){let u=g,p=k,x=S,b=o,r=C,s=I,i=L,c=K,y=M,v=q,E=z,P=D,l=U,f=F,d=G,h=W;for(let J=0;J<4;J++)u=u+r|0,l^=u,l=l<<16|l>>>16,y=y+l|0,r^=y,r=r<<12|r>>>20,u=u+r|0,l^=u,l=l<<8|l>>>24,y=y+l|0,r^=y,r=r<<7|r>>>25,p=p+s|0,f^=p,f=f<<16|f>>>16,v=v+f|0,s^=v,s=s<<12|s>>>20,p=p+s|0,f^=p,f=f<<8|f>>>24,v=v+f|0,s^=v,s=s<<7|s>>>25,x=x+i|0,d^=x,d=d<<16|d>>>16,E=E+d|0,i^=E,i=i<<12|i>>>20,x=x+i|0,d^=x,d=d<<8|d>>>24,E=E+d|0,i^=E,i=i<<7|i>>>25,b=b+c|0,h^=b,h=h<<16|h>>>16,P=P+h|0,c^=P,c=c<<12|c>>>20,b=b+c|0,h^=b,h=h<<8|h>>>24,P=P+h|0,c^=P,c=c<<7|c>>>25,u=u+s|0,h^=u,h=h<<16|h>>>16,E=E+h|0,s^=E,s=s<<12|s>>>20,u=u+s|0,h^=u,h=h<<8|h>>>24,E=E+h|0,s^=E,s=s<<7|s>>>25,p=p+i|0,l^=p,l=l<<16|l>>>16,P=P+l|0,i^=P,i=i<<12|i>>>20,p=p+i|0,l^=p,l=l<<8|l>>>24,P=P+l|0,i^=P,i=i<<7|i>>>25,x=x+c|0,f^=x,f=f<<16|f>>>16,y=y+f|0,c^=y,c=c<<12|c>>>20,x=x+c|0,f^=x,f=f<<8|f>>>24,y=y+f|0,c^=y,c=c<<7|c>>>25,b=b+r|0,d^=b,d=d<<16|d>>>16,v=v+d|0,r^=v,r=r<<12|r>>>20,b=b+r|0,d^=b,d=d<<8|d>>>24,v=v+d|0,r^=v,r=r<<7|r>>>25;t<ce?(e[t+0]^=u+g,e[t+1]^=p+k,e[t+2]^=x+S,e[t+3]^=b+o,e[t+4]^=r+C,e[t+5]^=s+I,e[t+6]^=i+L,e[t+7]^=c+K,e[t+8]^=y+M,e[t+9]^=v+q,e[t+10]^=E+z,e[t+11]^=P+D,e[t+12]^=l+U,e[t+13]^=f+F,e[t+14]^=d+G,e[t+15]^=h+W):(t+0<e.length&&(e[t+0]^=u+g),t+1<e.length&&(e[t+1]^=p+k),t+2<e.length&&(e[t+2]^=x+S),t+3<e.length&&(e[t+3]^=b+o),t+4<e.length&&(e[t+4]^=r+C),t+5<e.length&&(e[t+5]^=s+I),t+6<e.length&&(e[t+6]^=i+L),t+7<e.length&&(e[t+7]^=c+K),t+8<e.length&&(e[t+8]^=y+M),t+9<e.length&&(e[t+9]^=v+q),t+10<e.length&&(e[t+10]^=E+z),t+11<e.length&&(e[t+11]^=P+D),t+12<e.length&&(e[t+12]^=l+U),t+13<e.length&&(e[t+13]^=f+F),t+14<e.length&&(e[t+14]^=d+G),t+15<e.length&&(e[t+15]^=h+W))}return e}var Q=e=>[0,8,16].map(n=>parseInt(e.slice(n,n+8),16)|0);function V(e,n,m){let a=e.length,g=a%4||e.byteOffset%4?new Uint8Array(a+3&-4):e;return g!==e&&g.set(e),le(new Uint32Array(g.buffer,g.byteOffset,g.length>>2),n,m),g.subarray(0,a)}var T=[["9cdd33033b9e3ac3ec839816",1197531],["5f0846e3f7796d7aeee6e6e0",509652],["7611e2f6e04706876a2039ae",1205171],["744fbae2e5868e0eec998804",1158696],["102f4c54076b37c792d94dd0",1177669],["f98b230168c8ba483f7f353e",1138509],["9f1c8854a61e8a3d4deeaf21",1092684],["d4d76a966fc551c311d9780e",1180388],["2454d961fc6a1f9ce4df6f77",1111476],["5728a227169d2fc2e07ac67b",868941],["3912698a1d1e7461ecc55002",1160028],["81385d2844f178bf47ac6a5d",1072728],["34e87ca6fe6b5b1d60cd1f22",130959],["27d71607489724e061032159",627260]],fe=[-691137151,-1646850901,803833924,627991188,-1752703236,-1846787322,601806292,-237455560],X=fe.map((e,n)=>e^Math.imul(n+11,2654435761));var[A,Y,H,ne,de,N]=["veil","start","loading","much","bar","again"].map(e=>document.getElementById(e)),ae=e=>new Promise(n=>setTimeout(n,e)),R=new URL(location.href),oe="cyberdex-language",re=null;try{re=localStorage.getItem(oe)}catch{}var j=/^zh/i.test(R.searchParams.get("lang")||re||navigator.language||""),se=(e,n)=>{H.textContent=j?e:n};if(j){document.documentElement.lang="zh-CN";for(let e of document.querySelectorAll("[data-cn]"))e.textContent=e.dataset.cn}for(let e of document.querySelectorAll(".language")){let n=j?"en":"zh";e.lang=n,e.onclick=()=>{try{localStorage.setItem(oe,n),R.searchParams.delete("lang")}catch{R.searchParams.set("lang",n)}R.href===location.href?location.reload():location.replace(R)}}function $(e,n,m=()=>location.reload()){A.className="veil failed",se(e,n),N.onclick=m}N.onclick=()=>location.reload();var ie=new URL(".",location.href.split(/[?#]/)[0]).href,Z=T.reduce((e,n)=>e+n[1],0),_=e=>Math.round(e/1e6),he=H.textContent,B=0,O=0,ee=0,w=0,te=null,ge=0;function me(){if(B<=O)return;O=B,de.style.setProperty("--got",O/Z);let e=performance.now();e-ee>250&&(ee=e,ne.textContent=`${_(O)} / ${_(Z)} MB`)}var ue=()=>te??=new Promise(e=>{let n=()=>{removeEventListener("online",n),te=null,A.className="veil",H.textContent=he,e()};$("有一部分没有下载下来，可能是网络断了。","Part of the room didn’t arrive. The connection may have dropped.",ge++?void 0:n),addEventListener("online",n)});async function pe([e,n]){for(let m=1;;m++){let a=new AbortController,g=new Uint8Array(n+3&-4),k=setInterval(()=>{performance.now()-w>2e4&&a.abort()},1e3),S=0;try{w=performance.now();let o=await fetch(`${ie}a/${e}.bin`,{signal:a.signal,priority:"low"});if(!o.ok)throw new Error(o.status);for(let C=o.body.getReader();;){let{done:I,value:L}=await C.read();if(I)break;w=performance.now(),g.set(L,S),S+=L.length,B+=L.length,me()}if(S!==n)throw new Error(`${S} of ${n} bytes`);return V(g,X,Q(e)).subarray(0,n)}catch(o){B-=S,console.warn(e,o.message),await(m%4?ae(500*3**(m%4-1)):ue())}finally{clearInterval(k)}}}function xe(){ne.textContent="",setTimeout(()=>{A.className==="veil"&&se("就快好了，第一次打开要多等几秒","Almost ready. The first visit takes a little longer.")},4e3)}(async()=>{let e=Y.decode().then(()=>Y.classList.add("there"),()=>{});A.addEventListener("transitionend",o=>{o.target===A&&A.classList.contains("gone")&&Y.parentNode.remove()});let n=!0;try{new DecompressionStream("deflate-raw")}catch{n=!1}if(!n)return N.remove(),$("这个浏览器打不开客厅，换用新版 Chrome、Edge 或 Safari 就能看到。","This browser can’t show the room. A recent Chrome, Edge or Safari can.");if(!document.createElement("canvas").getContext("webgl2"))return N.remove(),$("这个浏览器没有打开 WebGL 2，画不出客厅。在浏览器设置里打开图形加速，或者换一个浏览器试试。","WebGL 2 is off in this browser, so it can’t draw the room. Turn on graphics acceleration in its settings, or try another browser.");await Promise.race([e,ae(1200)]);let m=T.map(()=>{let o;return[new Promise(C=>{o=C}),o]}),a=m.map(o=>o[0]),g=[T.length-1,...T.keys()].slice(0,T.length),k=async()=>{for(let o;(o=g.shift())!==void 0;)m[o][1](await pe(T[o]))};for(let o=0;o<4;o++)k();let S=await new Response(new Blob([await a.pop()]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();window.box={base:ie,language:j?"zh":"en",first:Object.fromEntries(a.entries())},await import(URL.createObjectURL(new Blob([S],{type:"text/javascript"}))),Promise.all(a).then(xe)})().catch(e=>{console.error(e),$("没有载入成功，请再试一次。","Something went wrong on the way in. Please try again.")});})();</script>
+</body>
+</html>
